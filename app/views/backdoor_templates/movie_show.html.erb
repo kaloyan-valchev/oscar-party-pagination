@@ -1,0 +1,141 @@
+<nav>
+  <ul>
+    <li><a href="/backdoor/directors">Manage Directors</a></li>
+    <li><a href="/backdoor/actors">Manage Actors</a></li>
+    <li><a href="/backdoor/movies">Manage Movies</a></li>
+  </ul>
+</nav>
+
+<nav aria-label="breadcrumb">
+  <ul>
+    <li><a href="/backdoor">Admin</a></li>
+    <li><a href="/backdoor/movies">Manage movies</a></li>
+    <li>Edit Movie #<%= @the_movie.id %></li>
+  </ul>
+</nav>
+
+<h1>Edit Movie #<%= @the_movie.id %></h1>
+
+<p>
+  <a href="/movies/<%= @the_movie.id %>" target="_blank">View Movie Details</a>
+</p>
+
+<hr>
+
+<form action="/backdoor/modify_movie/<%= @the_movie.id %>" method="post">
+  <div>
+    <label for="title_field">Title</label>
+    <input type="text" id="title_field" name="title_param" value="<%= @the_movie.title %>">
+  </div>
+
+  <div>
+    <label for="year_field">Year</label>
+    <input type="number" id="year_field" name="year_param" value="<%= @the_movie.year %>">
+  </div>
+
+  <div>
+    <label for="duration_field">Duration (minutes)</label>
+    <input type="number" id="duration_field" name="duration_param" value="<%= @the_movie.duration %>">
+  </div>
+
+  <div>
+    <label for="description_field">Description</label>
+    <textarea id="description_field" name="description_param" rows="5"><%= @the_movie.description %></textarea>
+  </div>
+
+  <div>
+    <label for="image_field">Image URL</label>
+    <input type="text" id="image_field" name="image_param" value="<%= @the_movie.image %>">
+  </div>
+
+  <div>
+    <label for="director_field">Director</label>
+    <select id="director_field" name="director_id_param">
+      <option value="">Choose a director...</option>
+      <% Director.all.order({ :first_name => :asc, :last_name => :asc }).each do |director| %>
+        <option value="<%= director.id %>" <%= "selected" if director.id == @the_movie.director_id %>>
+          <%= director.first_name %> <%= director.last_name %>
+        </option>
+        <% end %>
+      </select>
+    </div>
+
+    <div>
+      <label for="released_on_field">Release Date</label>
+      <input type="date" id="released_on_field" name="released_on_param" value="<%= @the_movie.released_on %>">
+    </div>
+
+    <div>
+      <label for="oscar_cohort_field">Oscar Cohort</label>
+      <input type="number" id="oscar_cohort_field" name="oscar_cohort_param" value="<%= @the_movie.oscar_cohort %>" placeholder="e.g., 73, 88, 96">
+    </div>
+
+    <fieldset>
+      <legend>Result</legend>
+      <input type="radio" id="result_nominated_field" name="result_param" value="nominated" <%= "checked" if @the_movie.result == "nominated" %>>
+      <label for="result_nominated_field">Nominated</label>
+      <input type="radio" id="result_won_field" name="result_param" value="won" <%= "checked" if @the_movie.result == "won" %>>
+      <label for="result_won_field">Won</label>
+      <input type="radio" id="result_did_not_win_field" name="result_param" value="did not win" <%= "checked" if @the_movie.result == "did not win" %>>
+      <label for="result_did_not_win_field">Did not win</label>
+    </fieldset>
+
+    <button type="submit">Update Movie</button>
+</form>
+
+<hr>
+
+<h3>Add Credit</h3>
+<form action="/backdoor/movies/<%= @the_movie.id %>/insert_credit" method="post">
+  <div>
+    <label for="credit_role_field">Role</label>
+    <input type="text" id="credit_role_field" name="role_param" required
+          placeholder="e.g., Batman, The Joker, Hermione Granger">
+  </div>
+
+  <div>
+    <label for="credit_actor_field">Actor</label>
+    <select id="credit_actor_field" name="actor_id_param" required>
+      <option value="">Choose an actor...</option>
+      <% Actor.all.order({ :first_name => :asc, :last_name => :asc }).each do |actor| %>
+        <option value="<%= actor.id %>">
+          <%= actor.first_name %> <%= actor.last_name %>
+        </option>
+      <% end %>
+    </select>
+    <p>
+      <a href="/backdoor" target="_blank">→ Add a new actor if not in the list</a>
+    </p>
+  </div>
+
+  <button type="submit">Add Credit</button>
+</form>
+
+<h3>Current Cast</h3>
+<% movie_credits = @the_movie.credits %>
+<% if movie_credits.any? %>
+  <div class="overflow-auto">
+    <table style="width: 100%; margin-top: 1rem;">
+      <thead>
+        <tr>
+          <th>Actor</th>
+          <th>Role</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% movie_credits.each do |credit| %>
+          <tr>
+            <td>
+              <%= credit.actor.first_name %> <%= credit.actor.last_name %>
+            </td>
+            <td>
+              <%= credit.role %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% else %>
+  <p>No cast added yet.</p>
+<% end %>

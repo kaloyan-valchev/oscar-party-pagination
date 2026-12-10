@@ -1,0 +1,52 @@
+<nav>
+  <ul>
+    <li><a href="/backdoor/directors">Manage Directors</a></li>
+    <li><a href="/backdoor/actors">Manage Actors</a></li>
+    <li><a href="/backdoor/movies">Manage Movies</a></li>
+  </ul>
+</nav>
+
+<nav aria-label="breadcrumb">
+  <ul>
+    <li><a href="/backdoor">Admin</a></li>
+    <li><a href="/backdoor/directors">Manage directors</a></li>
+    <li>Edit Director #<%= @the_director.id %></li>
+  </ul>
+</nav>
+
+<h1>Edit Director #<%= @the_director.id %></h1>
+
+<p>
+  <a href="/directors/<%= @the_director.id %>" target="_blank">View Director Details</a>
+</p>
+
+<hr>
+
+<form action="/backdoor/modify_director/<%= @the_director.id %>" method="post">
+  <div>
+    <label for="first_name_field">Director First Name</label>
+    <input type="text" id="first_name_field" name="first_name_param" value="<%= @the_director.first_name %>">
+  </div>
+
+  <div>
+    <label for="last_name_field">Director Last Name</label>
+    <input type="text" id="last_name_field" name="last_name_param" value="<%= @the_director.last_name %>">
+  </div>
+
+  <div>
+    <label for="dob_field">Date of Birth</label>
+    <input type="date" id="dob_field" name="dob_param" value="<%= @the_director.dob %>">
+  </div>
+
+  <div>
+    <label for="bio_field">Bio</label>
+    <textarea id="bio_field" name="bio_param" rows="5"><%= @the_director.bio %></textarea>
+  </div>
+
+  <div>
+    <label for="image_field">Image URL</label>
+    <input type="text" id="image_field" name="image_param" value="<%= @the_director.image %>">
+  </div>
+
+  <button type="submit">Update Director</button>
+</form>

@@ -1,0 +1,52 @@
+<nav>
+  <ul>
+    <li><a href="/backdoor/directors">Manage Directors</a></li>
+    <li><a href="/backdoor/actors">Manage Actors</a></li>
+    <li><a href="/backdoor/movies">Manage Movies</a></li>
+  </ul>
+</nav>
+
+<nav aria-label="breadcrumb">
+  <ul>
+    <li><a href="/backdoor">Admin</a></li>
+    <li>Manage movies</li>
+  </ul>
+</nav>
+
+<div class="card">
+  <header>
+    <h1>Movies</h1>
+  </header>
+
+  <div class="overflow-auto">
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Year</th>
+          <th>Result</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @list_of_movies.each do |movie| %>
+          <tr>
+            <td>
+              <%= movie.title %>
+            </td>
+            <td>
+              <%= movie.year %>
+            </td>
+            <td>
+              <%= movie.result %>
+            </td>
+            <td>
+              <a href="/backdoor/movies/<%= movie.id %>">Edit</a> |
+              <a href="/backdoor/delete_movie/<%= movie.id %>">Delete</a>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

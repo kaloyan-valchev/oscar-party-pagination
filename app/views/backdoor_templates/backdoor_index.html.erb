@@ -1,0 +1,149 @@
+<nav>
+  <ul>
+    <li><a href="/backdoor/directors">Manage Directors</a></li>
+    <li><a href="/backdoor/actors">Manage Actors</a></li>
+    <li><a href="/backdoor/movies">Manage Movies</a></li>
+  </ul>
+</nav>
+
+<nav aria-label="breadcrumb">
+  <ul>
+    <li>Admin</li>
+  </ul>
+</nav>
+
+<h1>Backdoor Admin Panel</h1>
+
+<div class="card">
+  <header>
+    <h2>Create Director</h2>
+  </header>
+  <form action="/backdoor/insert_director" method="post">
+    <div>
+      <label for="director_first_name_field">Director First Name</label>
+      <input type="text" id="director_first_name_field" name="first_name_param">
+    </div>
+
+    <div>
+      <label for="director_last_name_field">Director Last Name</label>
+      <input type="text" id="director_last_name_field" name="last_name_param">
+    </div>
+
+    <div>
+      <label for="director_dob_field">Date of Birth</label>
+      <input type="date" id="director_dob_field" name="dob_param">
+    </div>
+
+    <div>
+      <label for="director_bio_field">Bio</label>
+      <textarea id="director_bio_field" name="bio_param" rows="3"></textarea>
+    </div>
+
+    <div>
+      <label for="director_image_field">Image URL</label>
+      <input type="text" id="director_image_field" name="image_param">
+    </div>
+
+    <button type="submit">Create Director</button>
+  </form>
+</div>
+
+<div class="card">
+  <header>
+    <h2>Create Actor</h2>
+  </header>
+  <form action="/backdoor/insert_actor" method="post">
+    <div>
+      <label for="actor_first_name_field">Actor First Name</label>
+      <input type="text" id="actor_first_name_field" name="first_name_param">
+    </div>
+
+    <div>
+      <label for="actor_last_name_field">Actor Last Name</label>
+      <input type="text" id="actor_last_name_field" name="last_name_param">
+    </div>
+
+    <div>
+      <label for="actor_dob_field">Date of Birth</label>
+      <input type="date" id="actor_dob_field" name="dob_param">
+    </div>
+
+    <div>
+      <label for="actor_bio_field">Bio</label>
+      <textarea id="actor_bio_field" name="bio_param" rows="3"></textarea>
+    </div>
+
+    <div>
+      <label for="actor_image_field">Image URL</label>
+      <input type="text" id="actor_image_field" name="image_param">
+    </div>
+
+    <button type="submit">Create Actor</button>
+  </form>
+</div>
+
+<div class="card">
+  <header>
+    <h2>Create Movie</h2>
+  </header>
+  <form action="/backdoor/insert_movie" method="post">
+    <div>
+      <label for="movie_title_field">Title</label>
+      <input type="text" id="movie_title_field" name="title_param">
+    </div>
+
+    <div>
+      <label for="movie_year_field">Year</label>
+      <input type="number" id="movie_year_field" name="year_param">
+    </div>
+
+    <div>
+      <label for="movie_duration_field">Duration (minutes)</label>
+      <input type="number" id="movie_duration_field" name="duration_param">
+    </div>
+
+    <div>
+      <label for="movie_description_field">Description</label>
+      <textarea id="movie_description_field" name="description_param" rows="3"></textarea>
+    </div>
+
+    <div>
+      <label for="movie_image_field">Image URL</label>
+      <input type="text" id="movie_image_field" name="image_param">
+    </div>
+
+    <div>
+      <label for="movie_director_field">Director</label>
+      <select id="movie_director_field" name="director_id_param">
+        <option value="">Choose a director...</option>
+        <% Director.all.order({ :first_name => :asc, :last_name => :asc }).each do |director| %>
+          <option value="<%= director.id %>">
+            <%= director.first_name %> <%= director.last_name %>
+          </option>
+        <% end %>
+      </select>
+    </div>
+
+    <div>
+      <label for="movie_released_on_field">Release Date</label>
+      <input type="date" id="movie_released_on_field" name="released_on_param">
+    </div>
+
+    <div>
+      <label for="movie_oscar_cohort_field">Oscar Cohort</label>
+      <input type="number" id="movie_oscar_cohort_field" name="oscar_cohort_param" placeholder="e.g., 73, 88, 96">
+    </div>
+
+    <fieldset>
+      <legend>Result</legend>
+      <input type="radio" id="movie_result_nominated_field" name="result_param" value="nominated" checked>
+      <label for="movie_result_nominated_field">Nominated</label>
+      <input type="radio" id="movie_result_won_field" name="result_param" value="won">
+      <label for="movie_result_won_field">Won</label>
+      <input type="radio" id="movie_result_did_not_win_field" name="result_param" value="did not win">
+      <label for="movie_result_did_not_win_field">Did not win</label>
+    </fieldset>
+
+    <button type="submit">Create Movie</button>
+  </form>
+</div>

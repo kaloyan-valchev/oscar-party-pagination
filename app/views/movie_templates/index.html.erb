@@ -1,0 +1,28 @@
+<nav aria-label="breadcrumb">
+  <ul>
+    <li><a href="/">Home</a></li>
+    <li>Movies</li>
+  </ul>
+</nav>
+
+<div class="card">
+  <header>
+    <h1>List of movies</h1>
+  </header>
+
+  <ul>
+    <% @list_of_movies.each do |movie| %>
+      <li>
+        <a href="/movies/<%= movie.id %>">
+          <img src="<%= movie.image %>" width="100">
+
+          <%= movie.title %> (<%= movie.year %>)
+          <% if movie.result == "won" %>
+            <strong>🏆</strong>
+          <% end %>
+        </a>
+      </li>
+    <% end %>
+  </ul>
+
+</div>

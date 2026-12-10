@@ -1,0 +1,108 @@
+<nav aria-label="breadcrumb">
+  <ul>
+    <li><a href="/">Home</a></li>
+    <li><a href="/movies">Movies</a></li>
+    <li><%= @the_movie.title %></li>
+  </ul>
+</nav>
+
+<div class="card">
+  <header>
+    <h1>
+      <%= @the_movie.title %>
+    </h1>
+  </header>
+  <dl>
+    <dt>
+      Image
+    </dt>
+    <dd>
+      <img src="<%= @the_movie.image %>" style="width:250px;">
+    </dd>
+
+    <dt>
+      Released On
+    </dt>
+    <dd>
+      <%= @the_movie.released_on %>
+    </dd>
+
+    <dt>
+      Nomination Year
+    </dt>
+    <dd>
+      <%= @the_movie.year %>
+      <% if @the_movie.oscar_cohort.present? %>
+        (<%= @the_movie.oscar_cohort.ordinalize %> Oscars)
+      <% end %>
+    </dd>
+
+    <dt>
+      Best Picture Result
+    </dt>
+    <dd>
+      <% if @the_movie.result == "won" %>
+        Won
+      <% elsif @the_movie.result == "did not win" %>
+        Did not win
+      <% elsif @the_movie.result == "nominated" %>
+        Nominated
+      <% else %>
+        Unknown
+      <% end %>
+    </dd>
+
+    <dt>
+      Duration
+    </dt>
+    <dd>
+      <%= @the_movie.duration %> minutes
+    </dd>
+
+    <dt>
+      Description
+    </dt>
+    <dd>
+      <%= simple_format(@the_movie.description) %>
+    </dd>
+
+    <dt>
+      Director
+    </dt>
+    <dd>
+      <% the_director = @the_movie.director %>
+
+      <% if the_director != nil %>
+        <a href="/directors/<%= the_director.id %>">
+          <%= "#{the_director.first_name} #{the_director.last_name}" %>
+        </a>
+      <% else %>
+        Uh oh! We weren't able to find a director for this movie.
+      <% end %>
+    </dd>
+
+    <dt>
+      Internal ID
+    </dt>
+    <dd>
+      <%= @the_movie.id %>
+    </dd>
+  </dl>
+</div>
+
+<div class="card">
+  <header>
+    <h2>Cast</h2>
+  </header>
+  <ul>
+    <% @the_movie.credits.each do |a_credit| %>
+      <% the_actor = a_credit.actor %>
+
+      <% if the_actor.present? %>
+        <li>
+          <a href="/actors/<%= the_actor.id %>"><%= "#{the_actor.first_name} #{the_actor.last_name} (#{a_credit.role})" %></a>
+        </li>
+      <% end %>
+    <% end %>
+  </ul>
+</div>
