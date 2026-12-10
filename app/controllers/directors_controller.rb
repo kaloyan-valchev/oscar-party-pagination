@@ -1,6 +1,8 @@
 class DirectorsController < ApplicationController
   def index
-    @list_of_directors = Director.order(Director.arel_table[:dob].desc.nulls_last)
+    ordered_directors = Director.order(Director.arel_table[:dob].desc.nulls_last)
+
+    @pagy, @list_of_directors = pagy(ordered_directors)
 
     render({ :template => "director_templates/index" })
   end

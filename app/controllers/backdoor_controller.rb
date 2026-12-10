@@ -76,7 +76,11 @@ class BackdoorController < ApplicationController
   end
 
   def movies_index
-    @list_of_movies = Movie.all.order({ :year => :desc, :title => :asc })
+    matching_movies = Movie.all
+
+    ordered_movies = matching_movies.order({ :year => :desc, :title => :asc })
+
+    @pagy, @list_of_movies = pagy(ordered_movies)
 
     render({ :template => "backdoor_templates/movies_index" })
   end

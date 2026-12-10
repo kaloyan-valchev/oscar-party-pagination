@@ -2,8 +2,10 @@ class MoviesController < ApplicationController
   def index
     matching_movies = Movie.all
 
-    @list_of_movies = matching_movies.order({ :year => :desc, :title => :asc })
+    ordered_movies = matching_movies.order({ :year => :desc, :title => :asc })
 
+    @pagy, @list_of_movies = pagy(ordered_movies)
+    
     render({ :template => "movie_templates/index" })
   end
 

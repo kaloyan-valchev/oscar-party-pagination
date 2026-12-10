@@ -1,6 +1,8 @@
 class ActorsController < ApplicationController
   def index
-    @list_of_actors = Actor.order(Actor.arel_table[:dob].desc.nulls_last)
+    ordered_actors = Actor.order(Actor.arel_table[:dob].desc.nulls_last)
+
+    @pagy, @list_of_actors = pagy(ordered_actors)
 
     render({ :template => "actor_templates/index" })
   end
